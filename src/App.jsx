@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import { collection, addDoc, query, where, getDocs, serverTimestamp } from "firebase/firestore";
+import { db } from "./firebase";
 import "./App.css";
 
 // Use only an address you really control. Visitors will write to it.
 const CONTACT_EMAIL = "contact@annacoin.in";
-const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/+$/, "");
 
 // Test-network design values. If the reward or block time changes, change them here.
 const BLOCK_REWARD = 10;
@@ -208,31 +209,34 @@ export default function App() {
     setWaitlistStatus("");
     setWaitlistError("");
 
-    if (!waitlistEmail.trim()) {
-      setWaitlistError("Please enter your email.");
+    const cleanEmail = waitlistEmail.trim().toLowerCase();
+    if (!cleanEmail || !cleanEmail.includes("@")) {
+      setWaitlistError("Please enter a valid email address.");
       return;
     }
 
     setWaitlistSending(true);
     try {
-      const res = await fetch(`${API_BASE}/api/waitlist`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: waitlistEmail.trim(),
-          source: waitlistSource,
-        }),
+      const waitlistRef = collection(db, "waitlist");
+      const existingQuery = query(waitlistRef, where("email", "==", cleanEmail));
+      const existingSnap = await getDocs(existingQuery);
+
+      if (!existingSnap.empty) {
+        setWaitlistStatus("This email is already on the waitlist.");
+        setWaitlistEmail("");
+        return;
+      }
+
+      await addDoc(waitlistRef, {
+        email: cleanEmail,
+        source: waitlistSource,
+        createdAt: serverTimestamp(),
       });
 
-      const data = await res.json();
-      if (!res.ok) {
-        setWaitlistError(data.error || "Could not join the waitlist.");
-      } else {
-        setWaitlistStatus(data.message || "You're on the waitlist.");
-        setWaitlistEmail("");
-      }
+      setWaitlistStatus("You're on the waitlist.");
+      setWaitlistEmail("");
     } catch {
-      setWaitlistError("Unable to reach the server right now. Please try again in a moment.");
+      setWaitlistError("Could not join the waitlist. Please try again.");
     } finally {
       setWaitlistSending(false);
     }
@@ -244,33 +248,22 @@ export default function App() {
     setFormStatus("");
 
     try {
-      const res = await fetch(`${API_BASE}/api/contact`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          comment,
-        }),
+      await addDoc(collection(db, "inquiries"), {
+        name: name.trim(),
+        email: email.trim().toLowerCase(),
+        comment: comment.trim(),
+        createdAt: serverTimestamp(),
       });
 
-      const data = await res.json();
-
-      if (res.ok) {
-        setFormStatus(data.message || "Saved! Your message has been stored.");
-        setName("");
-        setEmail("");
-        setComment("");
-      } else {
-        setFormStatus(data.error || "Could not save message.");
-      }
+      setFormStatus("Saved! Your message has been recorded.");
+      setName("");
+      setEmail("");
+      setComment("");
     } catch {
-      setFormStatus("Unable to reach the server right now. Please try again in a moment.");
+      setFormStatus("Could not save message. Please try again.");
+    } finally {
+      setSending(false);
     }
-
-    setSending(false);
   }
 
   function runIllustration() {
