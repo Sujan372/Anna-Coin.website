@@ -1,0 +1,17 @@
+src/App.jsx
+  h_5924ec32117a2b 2-3,212-214,220-222,224-225,227,229-237,239,251-255,258,261,263-265
+src/firebase.js
+  h_5924ec32117a2b 1-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "2.2.1",
+  "base_commit_sha": "4610a70294fb4cf133ab753272e824c82640a93d",
+  "branch": "main",
+  "prompts": {},
+  "humans": {
+    "h_5924ec32117a2b": {
+      "author": "Sujan372 <sujansuju072@gmail.com>"
+    }
+  }
+}
