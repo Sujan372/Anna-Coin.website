@@ -3,6 +3,7 @@ import "./App.css";
 
 // Use only an address you really control. Visitors will write to it.
 const CONTACT_EMAIL = "contact@annacoin.in";
+const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/+$/, "");
 
 // Test-network design values. If the reward or block time changes, change them here.
 const BLOCK_REWARD = 10;
@@ -214,7 +215,7 @@ export default function App() {
 
     setWaitlistSending(true);
     try {
-      const res = await fetch("/api/waitlist", {
+      const res = await fetch(`${API_BASE}/api/waitlist`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -231,7 +232,7 @@ export default function App() {
         setWaitlistEmail("");
       }
     } catch {
-      setWaitlistError("Backend server is not running. Start node index.js in /server.");
+      setWaitlistError("Unable to reach the server right now. Please try again in a moment.");
     } finally {
       setWaitlistSending(false);
     }
@@ -243,7 +244,7 @@ export default function App() {
     setFormStatus("");
 
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(`${API_BASE}/api/contact`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -266,7 +267,7 @@ export default function App() {
         setFormStatus(data.error || "Could not save message.");
       }
     } catch {
-      setFormStatus("Backend server is not running. Start node index.js in /server.");
+      setFormStatus("Unable to reach the server right now. Please try again in a moment.");
     }
 
     setSending(false);
