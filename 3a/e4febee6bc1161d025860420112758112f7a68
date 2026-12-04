@@ -1,0 +1,19 @@
+src/App.jsx
+  h_5924ec32117a2b 372
+vite.config.js
+  h_5924ec32117a2b 6
+package.json
+  h_5924ec32117a2b 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "2.2.1",
+  "base_commit_sha": "3ae4febee6bc1161d025860420112758112f7a68",
+  "branch": "main",
+  "prompts": {},
+  "humans": {
+    "h_5924ec32117a2b": {
+      "author": "Sujan372 <sujansuju072@gmail.com>"
+    }
+  }
+}
