@@ -294,7 +294,7 @@ export default function App() {
         <div className="navbar-inner">
           <a href="#home" className="brand">
             <span className="brand-coin-wrap">
-              <img src="/anna-favicon.png" alt="ANNA Coin emblem" className="brand-coin-img" />
+            <img src={`${import.meta.env.BASE_URL}anna-favicon.png`} alt="ANNA Coin emblem" className="brand-coin-img" />
             </span>
             <span className="brand-text">
               ANNA <span>COIN</span>
