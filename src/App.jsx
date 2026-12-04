@@ -368,8 +368,12 @@ export default function App() {
                 <div className="orbit-ring orbit-outer" />
                 <div className="orbit-ring orbit-inner" />
                 <div className="coin-stage">
-                  <img src="/anna-favicon.png" alt="ANNA Coin emblem" className="coin-image" />
-                </div>
+  <img
+    src={`${import.meta.env.BASE_URL}anna-favicon.png`}
+    alt="ANNA Coin emblem"
+    className="coin-image"
+  />
+</div>
               </div>
               <div className="coin-pill">
                 <span className="status-dot" />
