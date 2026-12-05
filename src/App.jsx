@@ -4,7 +4,7 @@ import { db } from "./firebase";
 import "./App.css";
 
 // Use only an address you really control. Visitors will write to it.
-const CONTACT_EMAIL = "contact@annacoin.in";
+const CONTACT_EMAIL = "support@annacoin.in";
 
 // Test-network design values. If the reward or block time changes, change them here.
 const BLOCK_REWARD = 10;
