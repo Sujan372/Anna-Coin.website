@@ -1,0 +1,19 @@
+index.html
+  h_5924ec32117a2b 6-11,13-54
+public/sitemap.xml
+  h_5924ec32117a2b 1-9
+public/robots.txt
+  h_5924ec32117a2b 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "2.2.1",
+  "base_commit_sha": "008ca2145d5cd2c6386ca8c79b82df3080c5a9fd",
+  "branch": "main",
+  "prompts": {},
+  "humans": {
+    "h_5924ec32117a2b": {
+      "author": "Sujan372 <sujansuju072@gmail.com>"
+    }
+  }
+}
